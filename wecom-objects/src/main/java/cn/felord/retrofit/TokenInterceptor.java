@@ -41,6 +41,8 @@ import java.util.Objects;
  */
 public class TokenInterceptor implements Interceptor {
     private static final String ACCESS_TOKEN_KEY = "access_token";
+    private static final String PROVIDER_ACCESS_TOKEN_KEY = "provider_access_token";
+    private static final String SUITE_ACCESS_TOKEN_KEY = "suite_access_token";
     private static final String INVALID_ACCESS_TOKEN = "42001";
     private static final String BAD_ACCESS_TOKEN = "40014";
     public static final ObjectMapper MAPPER = JacksonObjectMapperFactory.create();
@@ -132,8 +134,7 @@ public class TokenInterceptor implements Interceptor {
             builder.addQueryParameter("debug", "1");
         }
 
-        HttpUrl httpUrl = builder
-                .build();
+        HttpUrl httpUrl = builder.build();
 
         Request requestWithAccessToken = request.newBuilder()
                 .header(USER_AGENT_HEADER, WecomUserAgent.WECOM_USER_AGENT)
@@ -146,6 +147,12 @@ public class TokenInterceptor implements Interceptor {
 
         if (AccessTokenApi.class.isAssignableFrom(tokenApiClazz)) {
             return ACCESS_TOKEN_KEY;
+        }
+        if (ProviderTokenApi.class.isAssignableFrom(tokenApiClazz)) {
+            return PROVIDER_ACCESS_TOKEN_KEY;
+        }
+        if (SuiteTokenApi.class.isAssignableFrom(tokenApiClazz)) {
+            return SUITE_ACCESS_TOKEN_KEY;
         }
         throw new WeComException("the api is not supported");
     }

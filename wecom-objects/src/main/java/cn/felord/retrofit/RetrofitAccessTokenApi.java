@@ -15,9 +15,15 @@
 
 package cn.felord.retrofit;
 
+import cn.felord.ProviderCredentials;
+import cn.felord.SuiteCredentials;
 import cn.felord.domain.authentication.AccessTokenResponse;
+import cn.felord.domain.authentication.ProviderTokenResponse;
+import cn.felord.domain.authentication.SuiteTokenResponse;
+import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
+import retrofit2.http.POST;
 import retrofit2.http.Query;
 
 /**
@@ -37,5 +43,23 @@ interface RetrofitAccessTokenApi {
      * @return the token response
      */
     @GET("gettoken")
-    AccessTokenResponse getTokenResponse(@Header("User-Agent") String userAgent, @Query("corpid") String corpId, @Query("corpsecret") String corpSecret);
+    AccessTokenResponse getAccessTokenResponse(@Header("User-Agent") String userAgent, @Query("corpid") String corpId, @Query("corpsecret") String corpSecret);
+
+    /**
+     * Gets provider token response.
+     *
+     * @param providerCredentials providerDetail
+     * @return the token response
+     */
+    @POST("service/get_provider_token")
+    ProviderTokenResponse getProviderTokenResponse(@Body ProviderCredentials providerCredentials);
+
+    /**
+     * Gets suite token response.
+     *
+     * @param suiteCredentials suiteDetail
+     * @return the token response
+     */
+    @POST("service/get_suite_token")
+    SuiteTokenResponse getSuiteTokenResponse(@Body SuiteCredentials suiteCredentials);
 }
