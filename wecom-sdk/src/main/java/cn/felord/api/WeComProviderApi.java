@@ -18,8 +18,10 @@ package cn.felord.api;
 
 import cn.felord.AgentDetails;
 import cn.felord.WeComTokenCacheable;
-import cn.felord.api.provider.AccountIdApi;
+import cn.felord.api.provider.account.id.AccountIdApi;
+import cn.felord.retrofit.AccessTokenApi;
 import cn.felord.retrofit.ProviderTokenApi;
+import cn.felord.sdk.basic.account.id.provider.AccountIdProviderApi;
 import okhttp3.ConnectionPool;
 import okhttp3.logging.HttpLoggingInterceptor;
 
@@ -77,8 +79,19 @@ public class WeComProviderApi extends WorkWeChatApi {
      * @param agentDetails the agentDetails
      * @return the account id
      */
-    public AccountIdApi accountIdApi(AgentDetails agentDetails) {
+    public AccountIdProviderApi accountIdProviderApi(AgentDetails agentDetails) {
         ProviderTokenApi tokenApi = new ProviderTokenApi(weComTokenCacheable, agentDetails);
+        return WorkWeChatApiClient.init(tokenApi, connectionPool, level).retrofit().create(AccountIdProviderApi.class);
+    }
+
+    /**
+     * 账号ID
+     *
+     * @param agentDetails the agentDetails
+     * @return the account id
+     */
+    public AccountIdApi accountIdApi(AgentDetails agentDetails) {
+        AccessTokenApi tokenApi = new AccessTokenApi(weComTokenCacheable, agentDetails);
         return WorkWeChatApiClient.init(tokenApi, connectionPool, level)
                 .retrofit()
                 .create(AccountIdApi.class);

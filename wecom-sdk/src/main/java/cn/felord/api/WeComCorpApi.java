@@ -18,7 +18,7 @@ package cn.felord.api;
 
 import cn.felord.AgentDetails;
 import cn.felord.WeComTokenCacheable;
-import cn.felord.api.corp.AccountIdApi;
+import cn.felord.api.corp.account.id.AccountIdApi;
 import cn.felord.retrofit.AccessTokenApi;
 import cn.felord.retrofit.WorkWechatRetrofitFactory;
 import okhttp3.ConnectionPool;

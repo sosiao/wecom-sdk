@@ -14,18 +14,14 @@
  * limitations under the License.
  */
 
-package cn.felord.api.corp;
+package cn.felord.sdk.basic.account.id;
 
 import cn.felord.WeComException;
 import cn.felord.domain.GenericResponse;
 import cn.felord.domain.contactbook.user.BatchUserIdConvertResponse;
 import cn.felord.domain.contactbook.user.ConvertExternalUserIdRequest;
 import cn.felord.domain.contactbook.user.ConvertGroupExternalUserIdRequest;
-import cn.felord.domain.contactbook.user.ConvertTmpUserRequest;
 import cn.felord.domain.contactbook.user.ExternalUserIdPair;
-import cn.felord.domain.contactbook.user.TmpUser;
-import cn.felord.domain.contactbook.user.UserIdConvertRequest;
-import cn.felord.domain.contactbook.user.UserIdConvertResponse;
 import cn.felord.domain.contactbook.user.UserIds;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
@@ -33,32 +29,12 @@ import retrofit2.http.POST;
 import java.util.List;
 
 /**
- * 账号ID
+ * 服务商账号ID 抽象类
  *
  * @author Hoipang
- * @since 1.3.5
+ * @since 1.0
  */
-public interface AccountIdApi {
-
-    /**
-     * 自建应用与第三方应用的对接
-     *
-     * @param request the request
-     * @return the user id convert response
-     * @throws WeComException the weComException
-     */
-    @POST("batch/openuserid_to_userid")
-    UserIdConvertResponse batchOpenUserIdToUserId(@Body UserIdConvertRequest request) throws WeComException;
-
-    /**
-     * tmp_external_userid的转换
-     *
-     * @param request the request
-     * @return the user id convert response
-     * @throws WeComException the weComException
-     */
-    @POST("idconvert/convert_tmp_external_userid")
-    GenericResponse<List<TmpUser>> batchOpenUserIdToUserId(@Body ConvertTmpUserRequest request) throws WeComException;
+public interface AbstractAccountIdProviderApi extends AbstractAccountIdApi {
 
     /**
      * 将企业主体下的明文userid转换为服务商主体下的密文userid。
@@ -70,7 +46,7 @@ public interface AccountIdApi {
      * @throws WeComException the weComException
      */
     @POST("batch/userid_to_openuserid")
-    BatchUserIdConvertResponse batchConvertUserId2OpenUserId(@Body UserIds userIdList) throws WeComException;
+    BatchUserIdConvertResponse batchCryptoUserId(@Body UserIds userIdList) throws WeComException;
 
     /**
      * 将企业主体下客户的external_userid转换为服务商主体下客户的external_userid。
@@ -80,7 +56,7 @@ public interface AccountIdApi {
      * @throws WeComException the weComException
      */
     @POST("externalcontact/get_new_external_userid")
-    GenericResponse<List<ExternalUserIdPair>> convertExternalUserId(@Body ConvertExternalUserIdRequest convertExternalUserIdRequest) throws WeComException;
+    GenericResponse<List<ExternalUserIdPair>> convert2NewExternalUserId(@Body ConvertExternalUserIdRequest convertExternalUserIdRequest) throws WeComException;
 
     /**
      * 将企业主体下客户群成员的external_userid转换为服务商主体下客户群成员的external_userid。
@@ -90,5 +66,7 @@ public interface AccountIdApi {
      * @throws WeComException the weComException
      */
     @POST("externalcontact/groupchat/get_new_external_userid")
-    GenericResponse<List<ExternalUserIdPair>> convertGroupExternalUserId(@Body ConvertGroupExternalUserIdRequest convertGroupExternalUserIdRequest) throws WeComException;
+    GenericResponse<List<ExternalUserIdPair>> convert2GroupNewExternalUserId(@Body ConvertGroupExternalUserIdRequest convertGroupExternalUserIdRequest) throws WeComException;
+
+
 }

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.felord.api.provider;
+package cn.felord.sdk.basic.account.id.provider;
 
 import cn.felord.WeComException;
 import cn.felord.domain.GenericResponse;
@@ -23,12 +23,12 @@ import retrofit2.http.Body;
 import retrofit2.http.POST;
 
 /**
- * 账号ID
+ * ***
  *
  * @author Hoipang
  * @since 1.3.5
  */
-public interface AccountIdApi {
+public interface AccountIdProviderApi {
 
     /**
      * 用于将企业主体的明文corpid转换为服务商主体的密文corpid
@@ -42,4 +42,5 @@ public interface AccountIdApi {
      */
     @POST("service/corpid_to_opencorpid")
     GenericResponse<String> getCryptoCorpId(@Body CorpId corpId) throws WeComException;
+
 }
