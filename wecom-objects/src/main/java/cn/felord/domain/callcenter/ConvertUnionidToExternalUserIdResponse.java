@@ -21,10 +21,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * ***
- *
  * @author Hoipang
- * @since 1.0
+ * @since 1.3.5
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
