@@ -23,7 +23,7 @@ import retrofit2.http.Body;
 import retrofit2.http.POST;
 
 /**
- * ***
+ * 服务商账号ID
  *
  * @author Hoipang
  * @since 1.3.5

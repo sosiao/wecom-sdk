@@ -18,6 +18,10 @@ package cn.felord.sdk.basic.account.id;
 
 import cn.felord.WeComException;
 import cn.felord.domain.GenericResponse;
+import cn.felord.domain.callcenter.ConvertExternalTagIdRequest;
+import cn.felord.domain.callcenter.ConvertExternalTagIdResponse;
+import cn.felord.domain.callcenter.ConvertOpenKfidRequest;
+import cn.felord.domain.callcenter.ConvertOpenKfidResponse;
 import cn.felord.domain.contactbook.user.BatchUserIdConvertResponse;
 import cn.felord.domain.contactbook.user.ConvertExternalUserIdRequest;
 import cn.felord.domain.contactbook.user.ConvertGroupExternalUserIdRequest;
@@ -68,5 +72,24 @@ public interface AbstractAccountIdProviderApi extends AbstractAccountIdApi {
     @POST("externalcontact/groupchat/get_new_external_userid")
     GenericResponse<List<ExternalUserIdPair>> convert2GroupNewExternalUserId(@Body ConvertGroupExternalUserIdRequest convertGroupExternalUserIdRequest) throws WeComException;
 
+    /**
+     * 将企业主体下的客户标签ID(含标签组ID)转换成服务商主体下的客户标签ID
+     *
+     * @param convertExternalTagIdRequest
+     * @return
+     * @throws WeComException
+     */
+    @POST("idconvert/external_tagid")
+    GenericResponse<ConvertExternalTagIdResponse> convert2ExternalTagId(@Body ConvertExternalTagIdRequest convertExternalTagIdRequest) throws WeComException;
+
+    /**
+     * 将企业主体下的微信客服ID转换成服务商主体下的微信客服ID
+     *
+     * @param convertOpenKfidRequest
+     * @return
+     * @throws WeComException
+     */
+    @POST("idconvert/open_kfid")
+    GenericResponse<ConvertOpenKfidResponse> convert2OpenKfId(@Body ConvertOpenKfidRequest convertOpenKfidRequest) throws WeComException;
 
 }

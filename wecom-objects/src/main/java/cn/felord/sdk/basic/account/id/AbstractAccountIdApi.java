@@ -41,6 +41,6 @@ public interface AbstractAccountIdApi {
      * @throws WeComException the weComException
      */
     @POST("idconvert/convert_tmp_external_userid")
-    GenericResponse<List<TmpUser>> batchOpenUserIdToUserId(@Body ConvertTmpUserRequest request) throws WeComException;
+    GenericResponse<List<TmpUser>> convert2ExternalUserId(@Body ConvertTmpUserRequest request) throws WeComException;
 
 }
