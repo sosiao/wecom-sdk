@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package cn.felord.reactive.api;
+package cn.felord.api;
 
 import cn.felord.AgentDetails;
 import cn.felord.WeComTokenCacheable;
-import cn.felord.reactive.api.enterprise.AccountIdApi;
+import cn.felord.api.corp.AccountIdApi;
 import cn.felord.retrofit.AccessTokenApi;
 import cn.felord.retrofit.WorkWechatRetrofitFactory;
 import okhttp3.ConnectionPool;
@@ -29,14 +29,14 @@ import okhttp3.logging.HttpLoggingInterceptor;
  *
  * @author felord.cn
  */
-public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
+public final class WeComCorpApi extends WorkWeChatApi {
 
     /**
      * Instantiates a new Work we chat api.
      *
      * @param weComTokenCacheable the we com token cacheable
      */
-    public WorkWeChatEnterpriseApi(WeComTokenCacheable weComTokenCacheable) {
+    public WeComCorpApi(WeComTokenCacheable weComTokenCacheable) {
         super(weComTokenCacheable);
     }
 
@@ -46,7 +46,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
      * @param weComTokenCacheable the we com token cacheable
      * @param connectionPool      the connection pool
      */
-    public WorkWeChatEnterpriseApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool) {
+    public WeComCorpApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool) {
         super(weComTokenCacheable, connectionPool);
     }
 
@@ -56,7 +56,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
      * @param weComTokenCacheable the we com token cacheable
      * @param level               the level
      */
-    public WorkWeChatEnterpriseApi(WeComTokenCacheable weComTokenCacheable, HttpLoggingInterceptor.Level level) {
+    public WeComCorpApi(WeComTokenCacheable weComTokenCacheable, HttpLoggingInterceptor.Level level) {
         super(weComTokenCacheable, level);
     }
 
@@ -67,7 +67,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
      * @param connectionPool      the connection pool
      * @param level               the level
      */
-    public WorkWeChatEnterpriseApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool, HttpLoggingInterceptor.Level level) {
+    public WeComCorpApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool, HttpLoggingInterceptor.Level level) {
         super(weComTokenCacheable, connectionPool, level);
     }
 
@@ -85,7 +85,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 获取企业微信API域名IP段
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the domain api
      */
     public DomainApi domainApi(AgentDetails agentDetails) {
@@ -98,7 +98,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 通讯录管理
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the Address book Manager
      */
     public ContactBookManager contactBookManager(AgentDetails agentDetails) {
@@ -109,7 +109,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 安全管理
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the security api
      * @since 1.2.2
      */
@@ -123,7 +123,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 客户联系
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the external contact manager
      */
     public ExternalContactManager externalContactManager(AgentDetails agentDetails) {
@@ -134,7 +134,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 微信客服
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the call center manager
      */
     public CallCenterManager callCenterManager(AgentDetails agentDetails) {
@@ -167,7 +167,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 身份验证
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the auth api
      */
     public AuthApi authApi(AgentDetails agentDetails) {
@@ -189,7 +189,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 企微应用API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the agent api
      */
     public AgentApi agentApi(AgentDetails agentDetails) {
@@ -198,9 +198,9 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     }
 
     /**
-     * Js SDK 相关接口
+     * JS SDK 相关接口
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the sdk ticket api
      */
     public JsSdkApi jsSdkApi(AgentDetails agentDetails) {
@@ -220,7 +220,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 素材接口
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the media api
      */
     public MediaApi mediaApi(AgentDetails agentDetails) {
@@ -232,7 +232,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 电子发票
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the invoice api
      */
     public InvoiceApi invoiceApi(AgentDetails agentDetails) {
@@ -245,7 +245,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 日历相关接口
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the calendar api
      */
     public CalendarApi calendarApi(AgentDetails agentDetails) {
@@ -258,7 +258,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 日程相关接口
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the schedule api
      */
     public ScheduleApi scheduleApi(AgentDetails agentDetails) {
@@ -272,7 +272,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 文档API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the wedoc api
      */
     public WedocApi wedocApi(AgentDetails agentDetails) {
@@ -283,7 +283,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 微盘API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the we drive api
      */
     public WeDriveApi weDriveApi(AgentDetails agentDetails) {
@@ -308,7 +308,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 公费电话API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the approval api
      */
     public DialApi dialApi(AgentDetails agentDetails) {
@@ -321,7 +321,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 打卡API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the checkin api
      */
     public CheckinApi checkinApi(AgentDetails agentDetails) {
@@ -334,7 +334,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 审批API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the approval api
      */
     public ApprovalApi approvalApi(AgentDetails agentDetails) {
@@ -347,7 +347,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 汇报API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the journal api
      */
     public JournalApi journalApi(AgentDetails agentDetails) {
@@ -360,7 +360,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 人事助手API
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the staff manager api
      */
     public StaffManagerApi staffManagerApi(AgentDetails agentDetails) {
@@ -386,7 +386,7 @@ public final class WorkWeChatEnterpriseApi extends WorkWeChatApi {
     /**
      * 紧急通知API（限医疗行业）
      *
-     * @param agentDetails the agent details
+     * @param agentDetails the agentDetails
      * @return the urgent call api
      */
     public UrgentCallApi urgentCallApi(AgentDetails agentDetails) {

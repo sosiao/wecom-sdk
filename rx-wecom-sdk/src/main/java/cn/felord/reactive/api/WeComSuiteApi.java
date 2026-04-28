@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package cn.felord.api;
+package cn.felord.reactive.api;
 
 import cn.felord.SuiteCredentials;
 import cn.felord.WeComTokenCacheable;
-import cn.felord.api.suite.authorization.ContactsPermissionApi;
+import cn.felord.reactive.api.suite.authorization.ContactsPermissionApi;
 import cn.felord.retrofit.SuiteTokenApi;
 import okhttp3.ConnectionPool;
 import okhttp3.logging.HttpLoggingInterceptor;
@@ -29,14 +29,14 @@ import okhttp3.logging.HttpLoggingInterceptor;
  * @author Hoipang
  * @since 1.3.5
  */
-public class WorkWeChatSuiteApi extends WorkWeChatApi {
+public class WeComSuiteApi extends WorkWeChatApi {
 
     /**
      * Instantiates a new Work we chat api.
      *
      * @param weComTokenCacheable the we com token cacheable
      */
-    public WorkWeChatSuiteApi(WeComTokenCacheable weComTokenCacheable) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable) {
         super(weComTokenCacheable);
     }
 
@@ -46,7 +46,7 @@ public class WorkWeChatSuiteApi extends WorkWeChatApi {
      * @param weComTokenCacheable the we com token cacheable
      * @param connectionPool      the connection pool
      */
-    public WorkWeChatSuiteApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool) {
         super(weComTokenCacheable, connectionPool);
     }
 
@@ -56,7 +56,7 @@ public class WorkWeChatSuiteApi extends WorkWeChatApi {
      * @param weComTokenCacheable the we com token cacheable
      * @param level               the level
      */
-    public WorkWeChatSuiteApi(WeComTokenCacheable weComTokenCacheable, HttpLoggingInterceptor.Level level) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable, HttpLoggingInterceptor.Level level) {
         super(weComTokenCacheable, level);
     }
 
@@ -67,7 +67,7 @@ public class WorkWeChatSuiteApi extends WorkWeChatApi {
      * @param connectionPool      the connection pool
      * @param level               the level
      */
-    public WorkWeChatSuiteApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool, HttpLoggingInterceptor.Level level) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool, HttpLoggingInterceptor.Level level) {
         super(weComTokenCacheable, connectionPool, level);
     }
 

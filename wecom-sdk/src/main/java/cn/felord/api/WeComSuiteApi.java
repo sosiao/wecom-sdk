@@ -16,27 +16,27 @@
 
 package cn.felord.api;
 
-import cn.felord.AgentDetails;
+import cn.felord.SuiteCredentials;
 import cn.felord.WeComTokenCacheable;
-import cn.felord.api.provider.AccountIdApi;
-import cn.felord.retrofit.ProviderTokenApi;
+import cn.felord.api.suite.authorization.ContactsPermissionApi;
+import cn.felord.retrofit.SuiteTokenApi;
 import okhttp3.ConnectionPool;
 import okhttp3.logging.HttpLoggingInterceptor;
 
 /**
- * 服务商代开发API
+ * 第三方应用开发API
  *
  * @author Hoipang
  * @since 1.3.5
  */
-public class WorkWeChatProviderApi extends WorkWeChatApi {
+public class WeComSuiteApi extends WorkWeChatApi {
 
     /**
      * Instantiates a new Work we chat api.
      *
      * @param weComTokenCacheable the we com token cacheable
      */
-    public WorkWeChatProviderApi(WeComTokenCacheable weComTokenCacheable) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable) {
         super(weComTokenCacheable);
     }
 
@@ -46,7 +46,7 @@ public class WorkWeChatProviderApi extends WorkWeChatApi {
      * @param weComTokenCacheable the we com token cacheable
      * @param connectionPool      the connection pool
      */
-    public WorkWeChatProviderApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool) {
         super(weComTokenCacheable, connectionPool);
     }
 
@@ -56,7 +56,7 @@ public class WorkWeChatProviderApi extends WorkWeChatApi {
      * @param weComTokenCacheable the we com token cacheable
      * @param level               the level
      */
-    public WorkWeChatProviderApi(WeComTokenCacheable weComTokenCacheable, HttpLoggingInterceptor.Level level) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable, HttpLoggingInterceptor.Level level) {
         super(weComTokenCacheable, level);
     }
 
@@ -67,21 +67,18 @@ public class WorkWeChatProviderApi extends WorkWeChatApi {
      * @param connectionPool      the connection pool
      * @param level               the level
      */
-    public WorkWeChatProviderApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool, HttpLoggingInterceptor.Level level) {
+    public WeComSuiteApi(WeComTokenCacheable weComTokenCacheable, ConnectionPool connectionPool, HttpLoggingInterceptor.Level level) {
         super(weComTokenCacheable, connectionPool, level);
     }
 
     /**
-     * 账号ID
+     * 通讯录权限
      *
-     * @param agentDetails the agentDetails
-     * @return the account id
+     * @param suiteCredentials the suiteCredentials
+     * @return the urgent call api
      */
-    public AccountIdApi accountIdApi(AgentDetails agentDetails) {
-        ProviderTokenApi tokenApi = new ProviderTokenApi(weComTokenCacheable, agentDetails);
-        return WorkWeChatApiClient.init(tokenApi, connectionPool, level)
-                .retrofit()
-                .create(AccountIdApi.class);
+    public ContactsPermissionApi contactsPermissionApi(SuiteCredentials suiteCredentials) {
+        SuiteTokenApi tokenApi = new SuiteTokenApi(weComTokenCacheable, suiteCredentials);
+        return WorkWeChatApiClient.init(tokenApi, connectionPool, level).retrofit().create(ContactsPermissionApi.class);
     }
-
 }

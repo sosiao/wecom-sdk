@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.felord.api.enterprise;
+package cn.felord.api.corp;
 
 import cn.felord.WeComException;
 import cn.felord.domain.GenericResponse;
