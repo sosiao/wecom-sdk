@@ -18,10 +18,14 @@ package cn.felord.sdk.basic.account.id;
 
 import cn.felord.WeComException;
 import cn.felord.domain.GenericResponse;
+import cn.felord.domain.callcenter.BatchConvertExternalUserId2PendingIdRequest;
+import cn.felord.domain.callcenter.BatchConvertExternalUserId2PendingIdResponse;
 import cn.felord.domain.callcenter.ConvertExternalTagIdRequest;
 import cn.felord.domain.callcenter.ConvertExternalTagIdResponse;
 import cn.felord.domain.callcenter.ConvertOpenKfidRequest;
 import cn.felord.domain.callcenter.ConvertOpenKfidResponse;
+import cn.felord.domain.callcenter.ConvertUnionidToExternalUserIdRequest;
+import cn.felord.domain.callcenter.ConvertUnionidToExternalUserIdResponse;
 import cn.felord.domain.contactbook.user.BatchUserIdConvertResponse;
 import cn.felord.domain.contactbook.user.ConvertExternalUserIdRequest;
 import cn.felord.domain.contactbook.user.ConvertGroupExternalUserIdRequest;
@@ -73,11 +77,38 @@ public interface AbstractAccountIdProviderApi extends AbstractAccountIdApi {
     GenericResponse<List<ExternalUserIdPair>> convert2GroupNewExternalUserId(@Body ConvertGroupExternalUserIdRequest convertGroupExternalUserIdRequest) throws WeComException;
 
     /**
+     * 当微信用户进入服务商的小程序或公众号时，服务商可通过此接口，将微信客户的unionid转为第三方主体的external_userid，
+     * 若该微信用户尚未成为企业的客户，则返回pending_id。
+     * 小程序或公众号的主体名称可以是企业的，也可以是服务商的。
+     * <p>
+     * 该接口有调用频率限制，当subject_type为0时，按企业作如下的限制：10万次/小时、48万次/天、750万次/月；（注意这里是所有服务商共用企业额度的）
+     * 当subject_type为1时，按服务商作如下的限制：10万次/小时、48万次/天、750万次/月。
+     *
+     * @param convertUnionidToExternalUserIdRequest convert unionid to external userid
+     * @return WeComResponse we com response
+     * @throws WeComException the weComException
+     */
+    @POST("idconvert/unionid_to_external_userid")
+    GenericResponse<ConvertUnionidToExternalUserIdResponse> convertUnionid2ExternalUserId(@Body ConvertUnionidToExternalUserIdRequest convertUnionidToExternalUserIdRequest) throws WeComException;
+
+    /**
+     * 当一个微信用户成为企业客户前已经使用过服务商服务（服务商曾通过unionid查询external_userid接口获取到pending_id）的场景。
+     * 本接口获取到的pending_id可以维持unionid和external_userid的关联关系。
+     * pending_id有效期为90天，超过有效期之后，将无法通过该接口将external_userid换取对应的pending_id。
+     *
+     * @param batchConvertExternalUserId2PendingIdRequest batch convert external userid to pending id
+     * @return WeComResponse we com response
+     * @throws WeComException the weComException
+     */
+    @POST("idconvert/batch/external_userid_to_pending_id")
+    GenericResponse<BatchConvertExternalUserId2PendingIdResponse> batchConvertExternalUserId2PendingId(@Body BatchConvertExternalUserId2PendingIdRequest batchConvertExternalUserId2PendingIdRequest) throws WeComException;
+
+    /**
      * 将企业主体下的客户标签ID(含标签组ID)转换成服务商主体下的客户标签ID
      *
-     * @param convertExternalTagIdRequest
-     * @return
-     * @throws WeComException
+     * @param convertExternalTagIdRequest external tagIds
+     * @return WeComResponse we com response
+     * @throws WeComException the weComException
      */
     @POST("idconvert/external_tagid")
     GenericResponse<ConvertExternalTagIdResponse> convert2ExternalTagId(@Body ConvertExternalTagIdRequest convertExternalTagIdRequest) throws WeComException;
@@ -85,9 +116,9 @@ public interface AbstractAccountIdProviderApi extends AbstractAccountIdApi {
     /**
      * 将企业主体下的微信客服ID转换成服务商主体下的微信客服ID
      *
-     * @param convertOpenKfidRequest
-     * @return
-     * @throws WeComException
+     * @param convertOpenKfidRequest openKfids
+     * @return WeComResponse we com response
+     * @throws WeComException the weComException
      */
     @POST("idconvert/open_kfid")
     GenericResponse<ConvertOpenKfidResponse> convert2OpenKfId(@Body ConvertOpenKfidRequest convertOpenKfidRequest) throws WeComException;
