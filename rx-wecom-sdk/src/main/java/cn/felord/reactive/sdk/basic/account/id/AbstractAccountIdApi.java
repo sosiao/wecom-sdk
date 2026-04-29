@@ -14,33 +14,34 @@
  * limitations under the License.
  */
 
-package cn.felord.reactive.api.provider;
+package cn.felord.reactive.sdk.basic.account.id;
 
 import cn.felord.WeComException;
 import cn.felord.domain.GenericResponse;
-import cn.felord.domain.corpgroup.CorpId;
+import cn.felord.domain.contactbook.user.ConvertTmpUserRequest;
+import cn.felord.domain.contactbook.user.TmpUser;
 import io.reactivex.rxjava3.core.Single;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
 
+import java.util.List;
+
 /**
- * 账号ID
+ * 账号ID 抽象类
  *
  * @author Hoipang
  * @since 1.3.5
  */
-public interface AccountIdApi {
+public interface AbstractAccountIdApi {
 
     /**
-     * 用于将企业主体的明文corpid转换为服务商主体的密文corpid
-     * <p>
-     * 目前仅支持以下场景调用:
-     * - 第三方服务商，转换已授权企业的corpid
-     * - 第三方服务商，转换待迁移的自建应用的企业corpid
+     * 将应用获取的外部用户临时id（tmp_external_userid），转换为external_userid
      *
-     * @param corpId the corp id
-     * @return the encrypt corp id
+     * @param request the request
+     * @return the user id convert response
+     * @throws WeComException the weComException
      */
-    @POST("service/corpid_to_opencorpid")
-    Single<GenericResponse<String>> getCryptoCorpId(@Body CorpId corpId) throws WeComException;
+    @POST("idconvert/convert_tmp_external_userid")
+    Single<GenericResponse<List<TmpUser>>> convert2ExternalUserId(@Body ConvertTmpUserRequest request) throws WeComException;
+
 }

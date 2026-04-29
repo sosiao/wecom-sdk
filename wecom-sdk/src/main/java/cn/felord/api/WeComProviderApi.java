@@ -92,9 +92,7 @@ public class WeComProviderApi extends WorkWeChatApi {
      */
     public AccountIdApi accountIdApi(AgentDetails agentDetails) {
         AccessTokenApi tokenApi = new AccessTokenApi(weComTokenCacheable, agentDetails);
-        return WorkWeChatApiClient.init(tokenApi, connectionPool, level)
-                .retrofit()
-                .create(AccountIdApi.class);
+        return WorkWeChatApiClient.init(tokenApi, connectionPool, level).retrofit().create(AccountIdApi.class);
     }
 
 }
